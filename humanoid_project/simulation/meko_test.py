@@ -1,5 +1,5 @@
-import pybullet as p
-import pybullet_data
+import pybullet as p  # type: ignore
+import pybullet_data  # type: ignore
 import time
 
 p.connect(p.GUI)
@@ -7,7 +7,7 @@ p.setAdditionalSearchPath(pybullet_data.getDataPath())
 p.loadURDF("plane.urdf")
 p.setGravity(0, 0, -9.8)
 
-robot = p.loadURDF("../assets/mekorama/mekorama.urdf", basePosition=[0, 0, 1])
+robot = p.loadURDF("../assets/models/mekorama/mekorama.urdf", basePosition=[0, 0, 1])
 
 num_joints = p.getNumJoints(robot)
 print("Number of joints:", num_joints)
