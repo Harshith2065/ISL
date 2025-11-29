@@ -10,7 +10,7 @@ import sys
 
 sys.path.append("../scripts")  # relative path to the module folder
 
-from task13_8 import extract_keypoints, skeleton_to_joint_angles
+from task13test import extract_keypoints, skeleton_to_joint_angles
 
 # Import your pose extraction functions
 from task13_8 import (
@@ -38,7 +38,9 @@ class HumanoidWalkEnv(gym.Env):
 
         # Load ground and humanoid model
         self.plane_id = p.loadURDF("plane.urdf")
-        self.humanoid_id = p.loadURDF("../assets/humanoid/humanoid.urdf", [0, 0, 1.0])
+        self.humanoid_id = p.loadURDF(
+            "../assets/models/humanoid/humanoid.urdf", [0, 0, 1.0]
+        )
 
         # Identify movable joints
         self.num_joints = p.getNumJoints(self.humanoid_id)

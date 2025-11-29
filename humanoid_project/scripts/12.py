@@ -95,13 +95,13 @@ if __name__ == "__main__":
     # Convert annotated image to BGR for OpenCV
     annotated_bgr = cv2.cvtColor(annotated_img, cv2.COLOR_RGB2BGR)
 
-    # ✅ Create results directory if it doesn’t exist
+    #  Create results directory if it doesn’t exist
     os.makedirs("../results", exist_ok=True)
 
-    # ✅ Save the annotated image
+    #  Save the annotated image
     save_path = os.path.join("../results", "pose_annotated.jpg")
     cv2.imwrite(save_path, annotated_bgr)
-    print(f"\n✅ Annotated image saved to: {save_path}")
+    print(f"\n Annotated image saved to: {save_path}")
 
     # Display the annotated image in a separate OpenCV window
     cv2.imshow("Annotated Pose", annotated_bgr)
